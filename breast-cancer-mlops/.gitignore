@@ -1,0 +1,78 @@
+# ==========================================
+# Breast Cancer MLOps - .gitignore
+# ==========================================
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg-info/
+dist/
+build/
+*.egg
+
+# Virtual Environment
+.venv/
+venv/
+env/
+ENV/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.project
+.classpath
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# MLflow
+mlruns/
+mlflow.db
+
+# Data (tracked by DVC)
+data/raw/*.csv
+data/processed/*.csv
+!/data/raw/.gitkeep
+!/data/processed/.gitkeep
+
+# Models (tracked by DVC)
+models/*.joblib
+models/*.pkl
+models/*.csv
+models/*.png
+!/models/.gitkeep
+
+# DVC local cache
+.dvc/cache/
+.dvc/tmp/
+
+# Logs
+logs/
+*.log
+
+# Environment variables
+.env
+.env.local
+
+# Jupyter
+.ipynb_checkpoints/
+notebooks/*.ipynb
+
+# Docker
+docker-compose.override.yml
+
+# pytest
+.pytest_cache/
+htmlcov/
+.coverage
+
+#mlflow
+mlflow.db
+*.db

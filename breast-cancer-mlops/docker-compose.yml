@@ -1,0 +1,48 @@
+# ==========================================
+# Breast Cancer MLOps — Docker Compose
+# ==========================================
+# Services:
+#   api    — FastAPI prediction service (port 8000)
+#   mlflow — MLflow UI for experiment tracking (port 5001)
+#
+# Usage:
+#   docker-compose up --build        # Build and start all services
+#   docker-compose up api            # Start only the API
+#   docker-compose down              # Stop all services
+
+services:
+
+  # ── FastAPI Prediction API ──────────────────
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: breast-cancer-api
+    ports:
+      - "8000:8000"
+    environment:
+      - LOG_LEVEL=INFO
+      - PYTHONUNBUFFERED=1
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health')"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 10s
+
+  # ── MLflow Tracking UI ─────────────────────
+  mlflow:
+    image: python:3.11-slim
+    container_name: breast-cancer-mlflow
+    working_dir: /app
+    volumes:
+      - ./mlflow.db:/app/mlflow.db
+      - ./mlruns:/app/mlruns
+    ports:
+      - "5001:5001"
+    command: >
+      bash -c "pip install --quiet mlflow &&
+               mlflow ui --backend-store-uri sqlite:///mlflow.db
+               --host 0.0.0.0 --port 5001"
+    restart: unless-stopped

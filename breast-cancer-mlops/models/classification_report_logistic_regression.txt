@@ -1,0 +1,11 @@
+Classification Report — Logistic Regression
+==================================================
+
+              precision    recall  f1-score   support
+
+   Malignant       0.98      0.98      0.98        42
+      Benign       0.99      0.99      0.99        72
+
+    accuracy                           0.98       114
+   macro avg       0.98      0.98      0.98       114
+weighted avg       0.98      0.98      0.98       114

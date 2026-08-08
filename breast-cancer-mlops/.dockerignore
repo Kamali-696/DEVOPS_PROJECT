@@ -1,0 +1,52 @@
+# ==========================================
+# Breast Cancer MLOps — .dockerignore
+# ==========================================
+
+# Git
+.git/
+.gitignore
+
+# DVC
+.dvc/
+
+# Virtual environment
+.venv/
+venv/
+
+# Python cache
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# IDE
+.vscode/
+.idea/
+
+# Tests (not needed in production image)
+tests/
+
+# Notebooks
+notebooks/
+
+# Logs
+logs/
+
+# GitHub Actions
+.github/
+
+# Raw and processed data (not needed for inference)
+data/
+
+# Docker files (avoid recursive build context)
+Dockerfile
+docker-compose.yml
+.dockerignore
+
+# Documentation
+README.md
+Project_Briefing.md
+
+# Confusion matrix plots (not needed for API)
+models/*.png
+models/*.csv
+models/classification_report_*.txt

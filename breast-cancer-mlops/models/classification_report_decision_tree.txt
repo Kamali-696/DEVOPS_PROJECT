@@ -1,0 +1,11 @@
+Classification Report — Decision Tree
+==================================================
+
+              precision    recall  f1-score   support
+
+   Malignant       0.82      0.95      0.88        42
+      Benign       0.97      0.88      0.92        72
+
+    accuracy                           0.90       114
+   macro avg       0.89      0.91      0.90       114
+weighted avg       0.91      0.90      0.90       114

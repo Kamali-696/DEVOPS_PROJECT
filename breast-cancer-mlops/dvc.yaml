@@ -1,0 +1,80 @@
+# ==========================================
+# Breast Cancer MLOps — DVC Pipeline
+# ==========================================
+# This file defines the reproducible ML pipeline stages.
+# Run the full pipeline with: dvc repro
+# View the pipeline DAG with: dvc dag
+#
+# Stages:
+#   1. data_ingestion  — Load dataset from sklearn, save as CSV
+#   2. preprocess       — Split, scale, save processed data
+#   3. train            — Train 5 models, evaluate, select best
+
+stages:
+
+  # ----------------------------------------
+  # Stage 1: Data Ingestion
+  # ----------------------------------------
+  # Loads the Breast Cancer dataset from sklearn
+  # and saves it to data/raw/breast_cancer.csv
+  data_ingestion:
+    cmd: python -m src.data_ingestion
+    deps:
+      - src/data_ingestion.py
+      - src/config.py
+      - src/utils.py
+      - src/logger.py
+    outs:
+      - data/raw/breast_cancer.csv
+
+  # ----------------------------------------
+  # Stage 2: Preprocessing
+  # ----------------------------------------
+  # Splits data into train/test, applies StandardScaler,
+  # saves processed datasets and the fitted scaler
+  preprocess:
+    cmd: python -m src.preprocessing
+    deps:
+      - src/preprocessing.py
+      - src/config.py
+      - src/utils.py
+      - src/logger.py
+      - data/raw/breast_cancer.csv
+    params:
+      - data.test_size
+      - data.random_state
+    outs:
+      - data/processed/X_train.csv
+      - data/processed/X_test.csv
+      - data/processed/y_train.csv
+      - data/processed/y_test.csv
+      - models/scaler.joblib
+
+  # ----------------------------------------
+  # Stage 3: Model Training & Evaluation
+  # ----------------------------------------
+  # Trains 5 models, evaluates each, selects the best
+  # by ROC-AUC, and saves it along with a comparison table
+  train:
+    cmd: python -m src.train
+    deps:
+      - src/train.py
+      - src/evaluate.py
+      - src/config.py
+      - src/utils.py
+      - src/logger.py
+      - data/processed/X_train.csv
+      - data/processed/X_test.csv
+      - data/processed/y_train.csv
+      - data/processed/y_test.csv
+    params:
+      - training
+      - models
+    outs:
+      - models/best_model.joblib
+    metrics:
+      - models/model_comparison.csv:
+          cache: false
+    plots:
+      - models/confusion_matrix.png:
+          cache: false
